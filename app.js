@@ -1,17 +1,25 @@
-const express = require('express');
+
+const express = require("express");
 const app = express();
 
-app.use(express.json());
-
-app.use(express.urlencoded({ extended: true }));
-
-app.use((req, res) => {
-    const method = req.method;
-    const url = req.url;
-    const header = req.headers;
-
-    console.log(method, url, header);
-    return res.status(200).send("OK");
+// Normal HTML response
+app.get("/proof", (req, res) => {
+    res.status(200).type("html").send(`
+        <!DOCTYPE html>
+        <html>
+          <body>
+            <h1>SSRF-TEST-12345</h1>
+            <p>Custom response from my server</p>
+          </body>
+        </html>
+    `);
 });
 
-app.listen(3000, () => console.log("Collaborator 3000 portunda hazır!"));
+// Redirect endpoint
+app.get("/redirect", (req, res) => {
+    res.redirect(302, "http://localhost.me");
+});
+
+app.listen(3000, () => {
+    console.log("Server running");
+});
